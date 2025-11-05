@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Death Predictor</title>
+
+<style>
+body {
+    background: linear-gradient(135deg, #000, #222, #555);
+    color: white;
+    font-family: "Courier New", monospace;
+}
+
+.spider {
+    border: 2px solid red;
+    background: rgba(0, 0, 0, 0.4);
+    padding: 8px;
+    position: relative;
+}
+
+.spider::before, .spider::after {
+    content: "";
+    border: 1px solid rgba(255,255,255,0.3);
+    position: absolute;
+}
+
+.spider::before {
+    top: 0; left: 0; right: 0; bottom: 0;
+    border-radius: 20px;
+    pointer-events: none;
+}
+
+.spider::after {
+    inset: 5px;
+    border-radius: 15px;
+    pointer-events: none;
+}
+
+.container {
+    width: 90%;
+    margin: auto;
+    padding-top: 20px;
+}
+
+h2 {
+    text-align: center;
+    color: crimson;
+    font-size: 32px;
+}
+
+#clock {
+    text-align: center;
+    font-size: 22px;
+    margin-bottom: 14px;
+    color: #ff4444;
+}
+
+form {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+input, select, button {
+    padding: 10px;
+    background: #111;
+    color: red;
+    border: 1px solid red;
+}
+
+button {
+    grid-column: 1 / span 3;
+    padding: 12px;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.history-box {
+    margin-top: 15px;
+    border: 1px solid red;
+    padding: 10px;
+}
+</style>
+
+<script>
+function predictDeath(event){
+    event.preventDefault();
+    fetch("/predict", { method: "POST", body: new FormData(deathForm) })
+    .then(r => r.json())
+    .then(d => {
+        alert(d.message + "\n\nEstimated Death Year: " + d.death_year);
+        location.reload();
+    });
+}
+
+function updateClock(){
+    document.getElementById("clock").textContent =
+        new Date().toLocaleTimeString();
+}
+setInterval(updateClock, 1000);
+</script>
+</head>
+
+<body>
+<div class="container spider">
+    <h2>DEATH PREDICTOR</h2>
+    <div id="clock"></div>
+
+    <form id="deathForm" onsubmit="predictDeath(event)">
+        <input name="name" placeholder="Name" required>
+        <input name="age" type="number" placeholder="Age" required>
+        <select name="gender"><option>Male</option><option>Female</option></select>
+
+        <input name="height_ft" placeholder="Height (ft)">
+        <input name="height_in" placeholder="Height (in)">
+        <input name="weight" type="number" placeholder="Weight (kg)" required>
+
+        <input name="stress" type="number" placeholder="Stress 0-10" required>
+        <input name="smoking" type="number" placeholder="Smoking (cigs/day)" required>
+        <input name="alcohol" type="number" placeholder="Alcohol ml/day" required>
+        <input name="sugar" type="number" placeholder="Sugar g/day" required>
+
+        <select name="junk">
+            <option value="daily">Junk Food Daily</option>
+            <option value="occasionally">Occasionally</option>
+            <option value="monthly">Once a Month</option>
+        </select>
+
+        <select name="diabetic"><option value="yes">Diabetic</option><option value="no">Not Diabetic</option></select>
+        <select name="depression"><option value="yes">Depression</option><option value="no">No Depression</option></select>
+        <select name="anxiety"><option value="yes">Anxiety</option><option value="no">No Anxiety</option></select>
+
+        <input name="sleep" type="number" placeholder="Sleep hrs/day" required>
+        <button type="submit">Predict Death 💀</button>
+    </form>
+
+    <div class="history-box">
+        <h3>Recent History</h3>
+        {% for h in history %}
+            <div>{{h[0]}} | Age: {{h[1]}} | Life Expectancy: {{h[2]}} | Death Yr: {{h[3]}}</div>
+        {% endfor %}
+    </div>
+</div>
+</body>
+</html>

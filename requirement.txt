@@ -1,0 +1,14 @@
+Last login: Wed Nov  5 17:42:49 on ttys000
+akhillehhan@Akhils-MacBook-Air ~ % mkdir "DEATH CLOCK"
+cd "DEATH CLOCK"
+
+akhillehhan@Akhils-MacBook-Air DEATH CLOCK % 
+
+flask
+flask_sqlalchemy
+pandas
+numpy
+scikit-learn
+joblib
+python-dateutil
+pymysql
